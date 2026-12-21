@@ -1002,7 +1002,7 @@ $("#menu").innerHTML=MENU.map(c=>(CUR=c,`<section class="cat" id="${c.id}">
   ${c.id==="pasta"?`<div class="outros"><a class="btn btn-c" id="lkAlm2">Menu almoço</a></div>`:""}
 </section>`)).join("")+`<p class="servico">adicionamos uma taxa de serviço de 10% · não encontrou seu drink? fale com o garçom.</p>`;
 ext($("#lkAlm2"),C.menuAlmoco);
-ext($("#btnIfood"),C.ifood); ext($("#btnKeeta"),C.keeta||"https://www.google.com/search?q=Cappi+Forneria+Itaja%C3%AD+Keeta");
+ext($("#btnIfood"),C.ifood); ext($("#btnKeeta"),"https://url-eu.mykeeta.com/Aam0gcez");
 $$("#menu [data-m]").forEach(el=>el.style.setProperty("--m",`url(${IMG[el.dataset.m]})`));
 const nav=$$("#cats a");
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nav.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=$("#cats a.on");if(on){const c=$("#cats");c.scrollTo({left:on.offsetLeft-c.clientWidth/2+on.clientWidth/2,behavior:"smooth"})}}}),{rootMargin:"-40% 0px -55% 0px"});
