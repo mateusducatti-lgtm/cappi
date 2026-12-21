@@ -780,9 +780,9 @@ const C={
     dolce:[{n:"Dolce della casa",d:"A sobremesa da noite, a mesma para a mesa toda."}]
   },
   eventos:[
-    {info:"openwine",img:"brinde",k:"toda quarta · só no jantar, 18h às 23h",t:"Open Wine",d:"O primeiro Open Wine de Itajaí: taças à vontade por R$ 59,90 por pessoa."},
-    {info:"double",img:"drinkPro",k:"toda quinta · só no jantar, 18h às 23h",t:"Double Drink",d:"Uma seleção de drinks do Bara pela metade do preço."},
-    {img:"mesa",k:"seg a sex 11h–14h30 · sáb 11h–15h",t:"Almoço",d:"Pratos do dia e menu executivo, no centro de Itajaí.",q:"ver o menu do almoço",href:"almoco"}
+    {info:"openwine",img:"brinde",k:"quartas · jantar · 18h–23h",t:"Open Wine",d:"O primeiro Open Wine de Itajaí: taças à vontade por R$ 59,90 por pessoa."},
+    {info:"double",img:"drinkPro",k:"quintas · jantar · 18h–23h",t:"Double Drink",d:"Uma seleção de drinks do Bara pela metade do preço."},
+    {img:"mesa",k:"seg a sáb · a partir das 11h",t:"Almoço",d:"Pratos do dia e menu executivo, no centro de Itajaí.",q:"ver o menu do almoço",href:"almoco"}
   ]
 };
 const MENU=[
@@ -1177,6 +1177,7 @@ mostra(); setInterval(mostra,400);
 #horas .hora{gap:10px}
 #horas .hora span{white-space:nowrap}
 @media (max-width:700px){#horas .hora span{font-size:13px;letter-spacing:-.01em}}
+.ev .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :root{--t:"New Title","Antonio",sans-serif;--d:"Melodrama","Italiana",serif;--sans:"Satoshi","Manrope",system-ui,sans-serif;--hand:"Cactus Jack","Gaegu",cursive}
 /* hero só com texto + carrossel */
 #topo .logo-card,#topo .stack{display:none!important}
