@@ -600,7 +600,7 @@ body.view-menu>header,body.view-menu>section:not(#cardapio){display:none}
         <div class="hand">itajaí · centro · desde 2020</div>
         <h1>Pizza napoletana no forno a lenha, massas frescas e um bom vinho.</h1>
         <div class="hero-btns"><a class="btn btn-v" data-wa="mesa"><svg class="ico"><use href="#i-wa"/></svg>Reservar mesa</a><a class="btn btn-c" href="#cardapio"><svg class="ico"><use href="#i-book"/></svg>Ver cardápio</a></div>
-        <div class="hero-dl"><a class="btn btn-v" id="btnIfood2"><svg class="ico"><use href="#i-bag"/></svg>Pedir no iFood</a><a class="btn btn-c" id="btnKeeta2"><svg class="ico"><use href="#i-bag"/></svg>Pedir na Keeta</a></div>
+        <div class="hero-dl"><a class="btn btn-v" data-wa="mesa"><svg class="ico"><use href="#i-wa"/></svg>Reservar mesa</a><a class="btn btn-c" href="#cardapio"><svg class="ico"><use href="#i-book"/></svg>Ver cardápio</a><a class="btn btn-v" id="btnIfood2"><svg class="ico"><use href="#i-bag"/></svg>Pedir no iFood</a><a class="btn btn-c" id="btnKeeta2"><svg class="ico"><use href="#i-bag"/></svg>Pedir na Keeta</a></div>
       </div>
       <div class="stack" id="stack"><button class="giro" aria-label="Trocar foto">↻</button></div>
     </div>
@@ -1171,10 +1171,10 @@ mostra(); setInterval(mostra,400);
 .dl-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:none;margin:0}
 @media (min-width:1024px){.dl-btns{grid-template-columns:repeat(4,1fr);gap:18px}}
 /* delivery na capa */
-#topo .hero-dl{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:28px}
-#topo .hero-dl .btn{width:262px;font-size:15px;padding:14px 16px}
+#topo .hero-dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;max-width:600px;margin:28px auto 0}
+#topo .hero-dl .btn{width:auto;font-size:15px;padding:14px 16px}
 .dl-btns .btn{font-size:15px;padding:14px 16px}
-@media (max-width:1023px){#topo .hero-dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:none}#topo .hero-dl .btn{width:auto}}
+@media (max-width:1023px){#topo .hero-dl{gap:14px;max-width:none}#topo .hero-dl .btn{width:auto}}
 :root{--t:"New Title","Antonio",sans-serif;--d:"Melodrama","Italiana",serif;--sans:"Satoshi","Manrope",system-ui,sans-serif;--hand:"Cactus Jack","Gaegu",cursive}
 /* hero só com texto + carrossel */
 #topo .logo-card,#topo .stack{display:none!important}
