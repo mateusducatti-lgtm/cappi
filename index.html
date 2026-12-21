@@ -780,8 +780,8 @@ const C={
     dolce:[{n:"Dolce della casa",d:"A sobremesa da noite, a mesma para a mesa toda."}]
   },
   eventos:[
-    {info:"openwine",img:"brinde",k:"toda quarta-feira · 18h às 23h",t:"Open Wine",d:"O primeiro Open Wine de Itajaí. Por R$ 59,90 por pessoa, você aprecia quantas taças quiser."},
-    {info:"double",img:"drinkPro",k:"toda quarta-feira · 18h às 23h",t:"Double Drink",d:"Uma seleção de drinks do Bara pela metade do preço, no jantar."},
+    {info:"openwine",img:"brinde",k:"toda quarta-feira · 18h às 23h",t:"Open Wine",d:"O primeiro Open Wine de Itajaí: taças à vontade por R$ 59,90 por pessoa."},
+    {info:"double",img:"drinkPro",k:"toda quinta-feira · 18h às 23h",t:"Double Drink",d:"Uma seleção de drinks do Bara pela metade do preço."},
     {img:"mesa",k:"seg a sex 11h–14h30 · sáb 11h–15h",t:"Almoço",d:"Pratos do dia e menu executivo, no centro de Itajaí.",q:"ver o menu do almoço",href:"almoco"}
   ]
 };
@@ -876,7 +876,7 @@ const MSG={
   delivery:"Ciao, Cappi! 🍕 Quero fazer um pedido de delivery.",
   openwine:"Ciao, Cappi! 🍷 Quero reservar para o Open Wine de quarta (R$ 59,90 por pessoa). Data: __ · Horário: __ · Pessoas: __",
   grupo:"Ciao, Cappi! 🎉 Quero reservar para um evento/grupo. Ocasião: __ · Data: __ · Horário: __ · Pessoas: __",
-  double:"Ciao, Cappi! 🍸 Quero reservar para o Double Drink de quarta. Data: __ · Horário: __ · Pessoas: __"
+  double:"Ciao, Cappi! 🍸 Quero reservar para o Double Drink de quinta. Data: __ · Horário: __ · Pessoas: __"
 };
 const faixa0=C.experience.faixas.find(f=>f.dias.includes(hoje));
 
@@ -884,7 +884,7 @@ const faixa0=C.experience.faixas.find(f=>f.dias.includes(hoje));
 function turnoAgora(){ if(!C.dias[hoje])return null; if(hora<11)return"almoço a partir das 11h"; if(hora<(hoje===6?15:14.5))return hoje===6?"almoço até 15h":"almoço até 14h30"; if(hora<18)return"jantar a partir das 18h"; if(hora<23.5)return"jantar até 23h30"; return"amanhã a partir das 11h"; }
 const t=turnoAgora();
 $("#statusTxt").textContent = t ? `Hoje, ${DIAS[hoje]} · ${t}` : `Hoje, ${DIAS[hoje]} · fechado · segunda a partir das 11h`;
-const extraDia={3:"hoje tem Open Wine 🍷 e Double Drink 🍸"}[hoje];
+const extraDia={3:"hoje tem Open Wine 🍷",4:"hoje tem Double Drink 🍸"}[hoje];
 if(extraDia&&t) $("#statusTxt").textContent+=" · "+extraDia;
 if($("#seloHoje"))$("#seloHoje").textContent = t ? `hoje: ${t}` : "hoje: fechado";
 if($("#lkExp"))$("#lkExp").textContent = C.experience.faixas.map(f=>`R$ ${f.preco} ${f.rot.toLowerCase()}`).join(" · ")+", por pessoa.";
@@ -905,13 +905,14 @@ stack.addEventListener("click",()=>{topo=(topo+1)%fotos.length;arruma();clearInt
 // semana
 // ---- calendário clicável ----
 const PROMOS={
-  3:[{info:"openwine",t:"Open Wine",k:"das 18h às 23h",d:"O primeiro Open Wine de Itajaí: quantas taças quiser por R$ 59,90 por pessoa.",img:"brinde",wa:"Open Wine"},{info:"double",t:"Double Drink",k:"das 18h às 23h",d:"Uma seleção de drinks do Bara pela metade do preço, só no jantar.",img:"drinkPro",wa:"Double Drink"}]
+  3:[{info:"openwine",t:"Open Wine",k:"das 18h às 23h",d:"Taças à vontade por R$ 59,90 por pessoa.",img:"brinde",wa:"Open Wine"}],
+  4:[{info:"double",t:"Double Drink",k:"das 18h às 23h",d:"Seleção de drinks do Bara pela metade do preço.",img:"drinkPro",wa:"Double Drink"}]
 };
 const ORDEM=[1,2,3,4,5,6,0];
 function proxData(d){const x=new Date();const diff=(d-hoje+7)%7;x.setDate(x.getDate()+diff);return x.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}
 let diaSel=C.dias[hoje]?hoje:1;
 function renderDias(){
-  $("#dias").innerHTML=ORDEM.map(d=>`<button class="dia ${d===hoje?"hoje":""} ${d===diaSel?"sel":""} ${C.dias[d]?"":"off"}" role="tab" aria-selected="${d===diaSel}" data-d="${d}"><b>${D3[d]}</b>${C.dias[d]?"":"<span>fechado</span>"}${{3:"<em>open wine</em><em>double drink</em>"}[d]||""}</button>`).join("");
+  $("#dias").innerHTML=ORDEM.map(d=>`<button class="dia ${d===hoje?"hoje":""} ${d===diaSel?"sel":""} ${C.dias[d]?"":"off"}" role="tab" aria-selected="${d===diaSel}" data-d="${d}"><b>${D3[d]}</b>${C.dias[d]?"":"<span>fechado</span>"}${{3:"<em>open wine</em>",4:"<em>double drink</em>"}[d]||""}</button>`).join("");
   const d=diaSel, aberto=C.dias[d], data=proxData(d), ehHoje=d===hoje;
   const fx=C.experience.faixas.find(f=>f.dias.includes(d));
   const nome=DIAS[d].charAt(0).toUpperCase()+DIAS[d].slice(1);
@@ -1028,19 +1029,18 @@ const INFO={
    ["Valores",["Segunda a quinta: R$ 89,90 por pessoa.","Sexta e sábado: R$ 119,90 por pessoa."]]
   ],link:["Ver o cardápio completo","#cardapio"],wa:"Ciao, Cappi! 🍷 Quero reservar para a Cappi Experience. Data: __ · Horário: __ · Pessoas: __",cta:"Reservar a Experience"},
  openwine:{img:"brinde",k:"toda quarta-feira · 18h às 23h",t:"Open Wine",preco:"R$ 59,90",por:"por pessoa",
-  intro:"O primeiro Open Wine de Itajaí. Toda quarta, das 18h às 23h, você escolhe a mesa, pede as pizzas e deixa a taça com a gente: ela volta cheia quantas vezes você quiser.",
+  intro:"O primeiro Open Wine de Itajaí. Você escolhe a mesa, pede as pizzas e deixa a taça com a gente: ela volta cheia quantas vezes você quiser.",
   blocos:[
-   ["Como funciona",["Reserve pelo WhatsApp ou chegue por ordem de chegada.","Na mesa, avise que vai de Open Wine. O valor é por pessoa.","A equipe serve os vinhos da noite e reabastece sua taça sempre que você pedir.","Pizzas, massas e entradas são pedidas à parte, pelo cardápio."]],
-   ["O que está incluso",["Vinhos tintos, brancos, rosés e espumantes","Taças à vontade das 18h às 23h"]],
-   ["Os rótulos",["Mudam a cada semana.","Nacionais, chilenos, argentinos e portugueses."]],
-   ["Bom saber",["Valor individual: cada pessoa da mesa que for beber participa.","Comida e outras bebidas não estão inclusas.","Venda proibida para menores de 18 anos.","Beba com moderação. Se for dirigir, não beba."]]
+   ["Como funciona",["Reserve pelo WhatsApp ou venha por ordem de chegada.","Na mesa, avise que vai de Open Wine.","A equipe serve os vinhos da noite e reabastece sua taça sempre que você pedir."]],
+   ["Os vinhos",["Tintos, brancos, rosés e espumantes.","Rótulos que mudam toda semana: nacionais, chilenos, argentinos e portugueses."]],
+   ["Bom saber",["Valor por pessoa: participa quem for beber.","Comida e outras bebidas são pedidas à parte, pelo cardápio.","Venda proibida para menores de 18 anos. Beba com moderação."]]
   ],wa:"Ciao, Cappi! 🍷 Quero reservar para o Open Wine de quarta (R$ 59,90 por pessoa). Data: __ · Horário: __ · Pessoas: __",cta:"Reservar o Open Wine"},
- double:{img:"drinkPro",k:"toda quarta-feira · 18h às 23h",t:"Double Drink",preco:"Metade do preço",por:"seleção de drinks",
-  intro:"Toda quarta, no jantar, uma seleção de drinks do Bara sai pela metade do preço. Das 18h às 23h.",
+ double:{img:"drinkPro",k:"toda quinta-feira · 18h às 23h",t:"Double Drink",preco:"Metade do preço",por:"seleção de drinks",
+  intro:"Toda quinta, no jantar, uma seleção de drinks do Bara sai pela metade do preço.",
   blocos:[
-   ["Como funciona",["Escolha um dos drinks da seleção do Double Drink.","Peça ao garçom no modo Double Drink.","O drink sai pela metade do preço."]],
-   ["Bom saber",["Válido às quartas, só no jantar, das 18h às 23h.","A seleção de drinks pode mudar; pergunte ao garçom.","Venda proibida para menores de 18 anos.","Beba com moderação. Se for dirigir, não beba."]]
-  ],link:["Ver a carta de drinks","#cocktails"],wa:"Ciao, Cappi! 🍸 Quero reservar para o Double Drink de quarta. Data: __ · Horário: __ · Pessoas: __",cta:"Reservar pra quarta"},
+   ["Como funciona",["Peça ao garçom um dos drinks da seleção do Double Drink.","O drink sai pela metade do preço."]],
+   ["Bom saber",["A seleção pode mudar; pergunte ao garçom.","Venda proibida para menores de 18 anos. Beba com moderação."]]
+  ],link:["Ver a carta de drinks","#cocktails"],wa:"Ciao, Cappi! 🍸 Quero reservar para o Double Drink de quinta. Data: __ · Horário: __ · Pessoas: __",cta:"Reservar pra quinta"},
  opencoffee:{img:"latte",vid:"cafeGelado",k:"segunda a sexta · 9h às 17h",t:"Open Coffee",preco:"R$ 24,90",por:"por pessoa · café à vontade",
   intro:"Café especial à vontade, de segunda a sexta, das 9h às 17h. Senta, pede o que sai do forno e deixa a xícara com a gente.",
   blocos:[
