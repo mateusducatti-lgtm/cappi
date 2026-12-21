@@ -647,8 +647,10 @@ body.view-menu>header,body.view-menu>section:not(#cardapio){display:none}
     <div class="carrossel" id="eventos"></div>
     <div class="arraste">arraste para o lado →</div>
     <div class="delivery">
-      <div class="hand">delivery</div>
+      <div class="hand">reserve ou peça em casa</div>
       <div class="dl-btns">
+        <a class="btn btn-v" data-wa="mesa"><svg class="ico"><use href="#i-wa"/></svg>Reservar mesa</a>
+        <a class="btn btn-c" href="#cardapio"><svg class="ico"><use href="#i-book"/></svg>Ver cardápio</a>
         <a class="btn btn-v" id="btnIfood" target="_blank" rel="noopener"><svg class="ico"><use href="#i-bag"/></svg>Pedir no iFood</a>
         <a class="btn btn-c" id="btnKeeta" target="_blank" rel="noopener"><svg class="ico"><use href="#i-bag"/></svg>Pedir na Keeta</a>
       </div>
@@ -1165,7 +1167,8 @@ mostra(); setInterval(mostra,400);
 /* delivery */
 .delivery{margin-top:40px;text-align:center}
 .delivery .hand{margin-bottom:12px}
-.dl-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:0 auto}
+.dl-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:0 auto}
+@media (min-width:1024px){.dl-btns{grid-template-columns:repeat(4,1fr);max-width:1040px}}
 :root{--t:"New Title","Antonio",sans-serif;--d:"Melodrama","Italiana",serif;--sans:"Satoshi","Manrope",system-ui,sans-serif;--hand:"Cactus Jack","Gaegu",cursive}
 /* hero só com texto + carrossel */
 #topo .logo-card,#topo .stack{display:none!important}
