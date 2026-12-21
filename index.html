@@ -646,6 +646,13 @@ body.view-menu>header,body.view-menu>section:not(#cardapio){display:none}
     <div class="hand" style="margin:34px 0 4px">e toda semana tem</div>
     <div class="carrossel" id="eventos"></div>
     <div class="arraste">arraste para o lado →</div>
+    <div class="delivery">
+      <div class="hand">delivery</div>
+      <div class="dl-btns">
+        <a class="btn btn-v" id="btnIfood" target="_blank" rel="noopener"><svg class="ico"><use href="#i-bag"/></svg>Pedir no iFood</a>
+        <a class="btn btn-c" id="btnKeeta" target="_blank" rel="noopener"><svg class="ico"><use href="#i-bag"/></svg>Pedir na Keeta</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -993,6 +1000,7 @@ $("#menu").innerHTML=MENU.map(c=>(CUR=c,`<section class="cat" id="${c.id}">
   ${c.id==="pasta"?`<div class="outros"><a class="btn btn-c" id="lkAlm2">Menu almoço</a></div>`:""}
 </section>`)).join("")+`<p class="servico">adicionamos uma taxa de serviço de 10% · não encontrou seu drink? fale com o garçom.</p>`;
 ext($("#lkAlm2"),C.menuAlmoco);
+ext($("#btnIfood"),C.ifood); ext($("#btnKeeta"),C.keeta||"https://www.google.com/search?q=Cappi+Forneria+Itaja%C3%AD+Keeta");
 $$("#menu [data-m]").forEach(el=>el.style.setProperty("--m",`url(${IMG[el.dataset.m]})`));
 const nav=$$("#cats a");
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nav.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=$("#cats a.on");if(on){const c=$("#cats");c.scrollTo({left:on.offsetLeft-c.clientWidth/2+on.clientWidth/2,behavior:"smooth"})}}}),{rootMargin:"-40% 0px -55% 0px"});
@@ -1154,6 +1162,10 @@ mostra(); setInterval(mostra,400);
 .cc-fotos .pola img{aspect-ratio:4/5;object-fit:cover}
 .cc-fotos .pola:nth-child(1){transform:rotate(-2.5deg)}.cc-fotos .pola:nth-child(2){transform:rotate(1.5deg) translateY(10px)}.cc-fotos .pola:nth-child(3){transform:rotate(-1deg)}
 @media (max-width:700px){.cc-fotos{gap:8px}.cc-fotos .pola{padding:5px 5px 24px}.cc-fotos .pola figcaption{font-size:12px}}
+/* delivery */
+.delivery{margin-top:40px;text-align:center}
+.delivery .hand{margin-bottom:12px}
+.dl-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:0 auto}
 :root{--t:"New Title","Antonio",sans-serif;--d:"Melodrama","Italiana",serif;--sans:"Satoshi","Manrope",system-ui,sans-serif;--hand:"Cactus Jack","Gaegu",cursive}
 /* hero só com texto + carrossel */
 #topo .logo-card,#topo .stack{display:none!important}
