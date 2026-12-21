@@ -1168,12 +1168,13 @@ mostra(); setInterval(mostra,400);
 /* delivery */
 .delivery{margin-top:40px;text-align:center}
 .delivery .hand{margin-bottom:12px}
-.dl-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:0 auto}
-@media (min-width:1024px){.dl-btns{grid-template-columns:repeat(4,1fr);max-width:1040px}}
+.dl-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:none;margin:0}
+@media (min-width:1024px){.dl-btns{grid-template-columns:repeat(4,1fr);gap:18px}}
 /* delivery na capa */
-#topo .hero-dl{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
-#topo .hero-dl .btn{min-width:200px}
-@media (max-width:700px){#topo .hero-dl .btn{min-width:0;flex:1 1 0;padding:12px 10px;font-size:13.5px}}
+#topo .hero-dl{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:28px}
+#topo .hero-dl .btn{width:262px;font-size:15px;padding:14px 16px}
+.dl-btns .btn{font-size:15px;padding:14px 16px}
+@media (max-width:1023px){#topo .hero-dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:none}#topo .hero-dl .btn{width:auto}}
 :root{--t:"New Title","Antonio",sans-serif;--d:"Melodrama","Italiana",serif;--sans:"Satoshi","Manrope",system-ui,sans-serif;--hand:"Cactus Jack","Gaegu",cursive}
 /* hero só com texto + carrossel */
 #topo .logo-card,#topo .stack{display:none!important}
