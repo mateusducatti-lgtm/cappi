@@ -780,8 +780,8 @@ const C={
     dolce:[{n:"Dolce della casa",d:"A sobremesa da noite, a mesma para a mesa toda."}]
   },
   eventos:[
-    {info:"openwine",img:"brinde",k:"toda quarta-feira · 18h às 23h",t:"Open Wine",d:"O primeiro Open Wine de Itajaí: taças à vontade por R$ 59,90 por pessoa."},
-    {info:"double",img:"drinkPro",k:"toda quinta-feira · 18h às 23h",t:"Double Drink",d:"Uma seleção de drinks do Bara pela metade do preço."},
+    {info:"openwine",img:"brinde",k:"toda quarta · só no jantar, 18h às 23h",t:"Open Wine",d:"O primeiro Open Wine de Itajaí: taças à vontade por R$ 59,90 por pessoa."},
+    {info:"double",img:"drinkPro",k:"toda quinta · só no jantar, 18h às 23h",t:"Double Drink",d:"Uma seleção de drinks do Bara pela metade do preço."},
     {img:"mesa",k:"seg a sex 11h–14h30 · sáb 11h–15h",t:"Almoço",d:"Pratos do dia e menu executivo, no centro de Itajaí.",q:"ver o menu do almoço",href:"almoco"}
   ]
 };
@@ -905,8 +905,8 @@ stack.addEventListener("click",()=>{topo=(topo+1)%fotos.length;arruma();clearInt
 // semana
 // ---- calendário clicável ----
 const PROMOS={
-  3:[{info:"openwine",t:"Open Wine",k:"das 18h às 23h",d:"Taças à vontade por R$ 59,90 por pessoa.",img:"brinde",wa:"Open Wine"}],
-  4:[{info:"double",t:"Double Drink",k:"das 18h às 23h",d:"Seleção de drinks do Bara pela metade do preço.",img:"drinkPro",wa:"Double Drink"}]
+  3:[{info:"openwine",t:"Open Wine",k:"só no jantar · 18h às 23h",d:"Taças à vontade por R$ 59,90 por pessoa.",img:"brinde",wa:"Open Wine"}],
+  4:[{info:"double",t:"Double Drink",k:"só no jantar · 18h às 23h",d:"Seleção de drinks do Bara pela metade do preço.",img:"drinkPro",wa:"Double Drink"}]
 };
 const ORDEM=[1,2,3,4,5,6,0];
 function proxData(d){const x=new Date();const diff=(d-hoje+7)%7;x.setDate(x.getDate()+diff);return x.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}
@@ -1028,18 +1028,18 @@ const INFO={
    ["Como funciona",["Todos os dias, no jantar (18h às 23h30).","Reserve pelo WhatsApp ou avise o garçom que vai de Experience.","Cada pessoa escolhe seu principal.","Bebidas são pedidas à parte."]],
    ["Valores",["Segunda a quinta: R$ 89,90 por pessoa.","Sexta e sábado: R$ 119,90 por pessoa."]]
   ],link:["Ver o cardápio completo","#cardapio"],wa:"Ciao, Cappi! 🍷 Quero reservar para a Cappi Experience. Data: __ · Horário: __ · Pessoas: __",cta:"Reservar a Experience"},
- openwine:{img:"brinde",k:"toda quarta-feira · 18h às 23h",t:"Open Wine",preco:"R$ 59,90",por:"por pessoa",
-  intro:"O primeiro Open Wine de Itajaí. Você escolhe a mesa, pede as pizzas e deixa a taça com a gente: ela volta cheia quantas vezes você quiser.",
+ openwine:{img:"brinde",k:"toda quarta · só no jantar, das 18h às 23h",t:"Open Wine",preco:"R$ 59,90",por:"por pessoa",
+  intro:"O primeiro Open Wine de Itajaí, toda quarta no jantar. Você escolhe a mesa, pede as pizzas e deixa a taça com a gente: ela volta cheia quantas vezes você quiser.",
   blocos:[
    ["Como funciona",["Reserve pelo WhatsApp ou venha por ordem de chegada.","Na mesa, avise que vai de Open Wine.","A equipe serve os vinhos da noite e reabastece sua taça sempre que você pedir."]],
    ["Os vinhos",["Tintos, brancos, rosés e espumantes.","Rótulos que mudam toda semana: nacionais, chilenos, argentinos e portugueses."]],
-   ["Bom saber",["Valor por pessoa: participa quem for beber.","Comida e outras bebidas são pedidas à parte, pelo cardápio.","Venda proibida para menores de 18 anos. Beba com moderação."]]
+   ["Bom saber",["Vale só no jantar, das 18h às 23h.","Valor por pessoa: participa quem for beber.","Comida e outras bebidas são pedidas à parte, pelo cardápio.","Venda proibida para menores de 18 anos. Beba com moderação."]]
   ],wa:"Ciao, Cappi! 🍷 Quero reservar para o Open Wine de quarta (R$ 59,90 por pessoa). Data: __ · Horário: __ · Pessoas: __",cta:"Reservar o Open Wine"},
- double:{img:"drinkPro",k:"toda quinta-feira · 18h às 23h",t:"Double Drink",preco:"Metade do preço",por:"seleção de drinks",
+ double:{img:"drinkPro",k:"toda quinta · só no jantar, das 18h às 23h",t:"Double Drink",preco:"Metade do preço",por:"seleção de drinks",
   intro:"Toda quinta, no jantar, uma seleção de drinks do Bara sai pela metade do preço.",
   blocos:[
    ["Como funciona",["Peça ao garçom um dos drinks da seleção do Double Drink.","O drink sai pela metade do preço."]],
-   ["Bom saber",["A seleção pode mudar; pergunte ao garçom.","Venda proibida para menores de 18 anos. Beba com moderação."]]
+   ["Bom saber",["Vale só no jantar, das 18h às 23h.","A seleção pode mudar; pergunte ao garçom.","Venda proibida para menores de 18 anos. Beba com moderação."]]
   ],link:["Ver a carta de drinks","#cocktails"],wa:"Ciao, Cappi! 🍸 Quero reservar para o Double Drink de quinta. Data: __ · Horário: __ · Pessoas: __",cta:"Reservar pra quinta"},
  opencoffee:{img:"latte",vid:"cafeGelado",k:"segunda a sexta · 9h às 17h",t:"Open Coffee",preco:"R$ 24,90",por:"por pessoa · café à vontade",
   intro:"Café especial à vontade, de segunda a sexta, das 9h às 17h. Senta, pede o que sai do forno e deixa a xícara com a gente.",
