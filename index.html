@@ -673,7 +673,12 @@ body.view-menu>header,body.view-menu>section:not(#cardapio){display:none}
     <div class="hand">onde e quando</div>
     <h2 class="big escreve">como chegar</h2>
     <div class="cc-grid">
-      <a class="mapa" id="mapaLink" aria-label="Abrir no Google Maps"><img src="img/mapa.jpg" alt="Mapa: Cappi Forneria na R. Lauro Müller, 84, Centro de Itajaí"><span class="mapa-tag"><svg class="ico"><use href="#i-pin"/></svg>Abrir no Google Maps</span></a>
+      <div class="cc-col"><a class="mapa" id="mapaLink" aria-label="Abrir no Google Maps"><img src="img/mapa.jpg" alt="Mapa: Cappi Forneria na R. Lauro Müller, 84, Centro de Itajaí"><span class="mapa-tag"><svg class="ico"><use href="#i-pin"/></svg>Abrir no Google Maps</span></a>
+        <div class="cc-fotos">
+          <figure class="pola"><img src="img/placa.jpg" alt="Placa do Cappi na fachada" loading="lazy"><figcaption>a placa</figcaption></figure>
+          <figure class="pola"><img src="img/foto7613.jpg" alt="Letreiro Welcome Pizza Lovers" loading="lazy"><figcaption>bem-vindo</figcaption></figure>
+          <figure class="pola"><img src="img/balcao.jpg" alt="Balcão do Cappi" loading="lazy"><figcaption>o balcão</figcaption></figure>
+        </div></div>
       <div class="papel comanda horas">
         <div class="end" style="margin-top:0"><b>R. LAURO MÜLLER, 84 · CENTRO</b><br>Itajaí/SC<br>Com reserva ou por ordem de chegada.</div>
         <p style="font-size:15px;line-height:1.55;margin-top:12px">Estamos no coração do Centro Histórico de Itajaí, bem pertinho do Mercado Público Municipal, da Fundação Cultural de Itajaí, da Igrejinha Velha e dos casarões mais antigos da cidade. Dá pra chegar, passear pelo centro antigo e terminar a noite à mesa.</p>
@@ -1143,6 +1148,12 @@ mostra(); setInterval(mostra,400);
 @font-face{font-family:"Cactus Jack";src:url(fonts/CactusJack-Regular.woff2) format("woff2");font-weight:400;size-adjust:135%;font-display:swap}
 @font-face{font-family:"Cactus Jack Alt";src:url(fonts/CactusJack-Alternate.woff2) format("woff2");font-weight:400;font-display:swap}
 .hand,.k,.ir-k,.hp-cat,.harm-taca,.dia span{letter-spacing:.05em!important}
+/* fotos no como chegar */
+.cc-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.cc-fotos .pola{position:relative;right:auto;top:auto;width:auto;margin:0}
+.cc-fotos .pola img{aspect-ratio:4/5;object-fit:cover}
+.cc-fotos .pola:nth-child(1){transform:rotate(-2.5deg)}.cc-fotos .pola:nth-child(2){transform:rotate(1.5deg) translateY(10px)}.cc-fotos .pola:nth-child(3){transform:rotate(-1deg)}
+@media (max-width:700px){.cc-fotos{gap:8px}.cc-fotos .pola{padding:5px 5px 24px}.cc-fotos .pola figcaption{font-size:12px}}
 :root{--t:"New Title","Antonio",sans-serif;--d:"Melodrama","Italiana",serif;--sans:"Satoshi","Manrope",system-ui,sans-serif;--hand:"Cactus Jack","Gaegu",cursive}
 /* hero só com texto + carrossel */
 #topo .logo-card,#topo .stack{display:none!important}
