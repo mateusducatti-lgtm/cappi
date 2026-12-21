@@ -767,7 +767,6 @@ const C={
   eventos:[
     {info:"openwine",img:"brinde",k:"toda quarta-feira · 18h às 23h",t:"Open Wine",d:"O primeiro Open Wine de Itajaí. Por R$ 59,90 por pessoa, você aprecia quantas taças quiser."},
     {info:"double",img:"drinkPro",k:"toda quinta-feira",t:"Double Drink",d:"A carta inteira de drinks do Bara em dose dupla, toda quinta."},
-    {info:"experience",img:"rigatoniPro",k:"todos os dias · no jantar",t:"Cappi Experience",d:"Um jantar em três atos: entrada, principal e dolce num preço fechado, a partir de R$ 89,90."},
     {img:"mesa",k:"seg a sex 11h–14h30 · sáb 11h–15h",t:"Almoço",d:"Pratos do dia e menu executivo, no centro de Itajaí.",q:"ver o menu do almoço",href:"almoco"}
   ]
 };
@@ -869,7 +868,7 @@ const faixa0=C.experience.faixas.find(f=>f.dias.includes(hoje));
 // status do dia
 function turnoAgora(){ if(!C.dias[hoje])return null; if(hora<11)return"almoço a partir das 11h"; if(hora<(hoje===6?15:14.5))return hoje===6?"almoço até 15h":"almoço até 14h30"; if(hora<18)return"jantar a partir das 18h"; if(hora<23.5)return"jantar até 23h30"; return"amanhã a partir das 11h"; }
 const t=turnoAgora();
-$("#statusTxt").textContent = t ? `Hoje, ${DIAS[hoje]} · ${t}${faixa0?` · Experience R$ ${faixa0.preco}`:""}` : `Hoje, ${DIAS[hoje]} · fechado · segunda a partir das 11h`;
+$("#statusTxt").textContent = t ? `Hoje, ${DIAS[hoje]} · ${t}` : `Hoje, ${DIAS[hoje]} · fechado · segunda a partir das 11h`;
 const extraDia={3:"hoje tem Open Wine 🍷",4:"hoje tem Double Drink 🍸"}[hoje];
 if(extraDia&&t) $("#statusTxt").textContent+=" · "+extraDia;
 if($("#seloHoje"))$("#seloHoje").textContent = t ? `hoje: ${t}` : "hoje: fechado";
@@ -905,7 +904,7 @@ function renderDias(){
   if(!aberto){
     $("#diaPainel").innerHTML=`<div class="dp-h"><div><div class="hand">${ehHoje?"hoje":"próximo "+DIAS[d]} · ${data}</div><h3>${nome}</h3></div></div><p class="dp-off">Aos domingos o forno descansa. Voltamos na segunda, a partir das 11h.</p><button class="btn btn-c" data-go="1">Ver a segunda-feira →</button>`;
   } else {
-    const lista=[...(PROMOS[d]||[]),...(fx?[{fixo:1,info:"experience",t:"Cappi Experience",k:"todo dia · no jantar",d:`Entrada, principal e dolce por R$ ${fx.preco} por pessoa.`,img:"rigatoniPro"}]:[])];
+    const lista=[...(PROMOS[d]||[]),];
     const promos=lista.map(p=>`<button class="dp-promo ${p.fixo?"dp-fixo":""}" data-info="${p.info}"><img src="${IMG[p.img]}" alt=""><div><span class="hand">${p.k}</span><b>${p.t} ${ICO_I}</b><p>${p.d}</p></div></button>`).join("");
     const extra=(PROMOS[d]||[]).map(p=>p.wa).join(" + ");
     const msg=`Ciao, Cappi! Quero reservar para ${DIAS[d]} (${data})${extra?` — ${extra}`:""}. Horário: __ · Pessoas: __`;
@@ -1191,7 +1190,7 @@ html,body{overflow-x:clip}
 #grupos.bg-verde>.wrap>.ev-grid>.ev-txt>.hand{color:var(--creme)}
 #visite.bg-creme .big,#visite.bg-creme>.wrap>.hand{color:var(--verde)}
 #insta.bg-creme .ig-handle a,#insta.bg-creme .hand{color:var(--verde)}
-@media (min-width:1024px){#eventos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}#eventos .ev{flex:none}#eventos .ev h3{font-size:26px}}
+@media (min-width:1024px){#eventos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}#eventos .ev{flex:none}#eventos .ev h3{font-size:26px}}
 </style>
 <script>
 /* selo de hoje vai para logo acima do carrossel */
